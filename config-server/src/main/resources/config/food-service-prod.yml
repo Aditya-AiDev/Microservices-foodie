@@ -1,0 +1,10 @@
+
+
+server:
+  port: 8093
+
+info:
+  app: 
+  name: "Food Service"
+  description: "This is api gateway for common entry point"
+  version: "1.0 Production"

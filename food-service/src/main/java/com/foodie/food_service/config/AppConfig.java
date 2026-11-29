@@ -5,6 +5,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -17,10 +18,12 @@ import com.foodie.food_service.entities.FoodItem;
 @Configuration 
 public class AppConfig {
 
+    private final TestConfig TestConfig;
     private final RestaurantService RESTAURANT_SERVICE_NAME;
 
-    AppConfig(RestaurantService RESTAURANT_SERVICE_NAME) {
+    AppConfig(RestaurantService RESTAURANT_SERVICE_NAME, TestConfig TestConfig) {
         this.RESTAURANT_SERVICE_NAME = RESTAURANT_SERVICE_NAME;
+        this.TestConfig = TestConfig;
     }
 
     @Bean
@@ -92,6 +95,11 @@ public class AppConfig {
                 .build();
     }
 
+    @Bean 
+    @Profile ("prod")
+    public TestConfig TestConfig(){
+        return new TestConfig();
+    }
 
 
 }
