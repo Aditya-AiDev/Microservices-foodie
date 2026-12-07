@@ -10,6 +10,13 @@ spring:
   config:
     import: configserver:http://localhost:9090/
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+
   
 
 
