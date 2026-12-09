@@ -30,7 +30,13 @@ spring:
   #             filters:
   #             - RewritePath=/restaurants/?(?<remaining>.*) , /$\{remaining}
                        
-      
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            response-timeout: 5s
+            connect-timeout: 1000 
     
 
 server:
