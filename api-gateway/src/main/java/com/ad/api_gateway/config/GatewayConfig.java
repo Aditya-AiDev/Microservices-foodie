@@ -1,9 +1,14 @@
 package com.ad.api_gateway.config;
 
+import java.time.Duration;
+
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+
+import io.micrometer.core.instrument.binder.http.HttpMethods;
 
 @Configuration 
 public class GatewayConfig {
@@ -19,6 +24,16 @@ public class GatewayConfig {
                                                                                                         circuitBreakerConfig.setName("circuitBreakerFood")
                                                                                                                         .setFallbackUri("forward:/circuitBreaker/fallback/food")
                                                                                         )
+                                                                        .retry(retryConfig ->
+                                                                                    retryConfig.setRetries(3)
+                                                                                                .setMethods(HttpMethod.GET)
+                                                                                                .setBackoff(
+                                                                                                    Duration.ofMillis(100),
+                                                                                                    Duration.ofMillis(800),
+                                                                                                    2
+                                                                                                )
+
+                                                                            )
                                                                 )
                                                         .uri("lb://food-service")
                                     )
@@ -31,7 +46,18 @@ public class GatewayConfig {
                                                         .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}")
                                                                         .circuitBreaker(circuitBreakerConfig -> circuitBreakerConfig.setName("circuitBreakerRestaurant")
                                                                                                                                     .setFallbackUri("forward:/circuitBreaker/fallback/restaurant")
-                                                                    )
+                                                                                        )
+                                                                        .retry(retryConfig ->
+                                                                                    retryConfig.setRetries(3)
+                                                                                                .setMethods(HttpMethod.GET)
+                                                                                                .setBackoff(
+                                                                                                    Duration.ofMillis(100),
+                                                                                                    Duration.ofMillis(800),
+                                                                                                    2
+                                                                                                )
+
+                                                                            )
+
                                                                 )
                                                         // .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}")
                                                         //         )
