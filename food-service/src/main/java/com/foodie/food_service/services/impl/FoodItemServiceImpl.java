@@ -104,7 +104,7 @@ public class FoodItemServiceImpl implements FoodItemService {
         //3.// ////////////////////////
         // //// Feign client /////
         // /// //////////////////
-        // RestaurantDto restaurantDto = restaurantService.getById(foodItem.getRestaurantId());
+        RestaurantDto restaurantDto = restaurantService.getById(foodItem.getRestaurantId());
 
         // //
         // //
@@ -120,7 +120,7 @@ public class FoodItemServiceImpl implements FoodItemService {
 
         // ////////
         // /// ///// or ///////////////////////
-        RestaurantDto restaurantDto = restaurantsServiceWebClient.getById(foodItem.getRestaurantId());
+        // RestaurantDto restaurantDto = restaurantsServiceWebClient.getById(foodItem.getRestaurantId());
 
 
         

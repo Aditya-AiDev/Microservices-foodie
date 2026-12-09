@@ -14,7 +14,12 @@ public class GatewayConfig {
         return builder.routes().route(
                                         "food-service", //id
                                         route -> route.path("/foods/**") //predicate scope
-                                                        .filters( f -> f.rewritePath("/foods/?(?<remaining>.*)", "/${remaining}"))
+                                                        .filters( f -> f.rewritePath("/foods/?(?<remaining>.*)", "/${remaining}")
+                                                                        .circuitBreaker(circuitBreakerConfig -> 
+                                                                                                        circuitBreakerConfig.setName("circuitBreakerFood")
+                                                                                                                        .setFallbackUri("forward:/circuitBreaker/fallback/food")
+                                                                                        )
+                                                                )
                                                         .uri("lb://food-service")
                                     )
                                 .route(
@@ -22,7 +27,11 @@ public class GatewayConfig {
                                         "restaurant-service", //id
                                         route -> route.path("/restaurants/**") //predicate scope
                                                         // .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}").addRequestHeader("ExtraValue", "SAMOSA"))
-                                                        .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}"))
+                                                        .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}")
+                                                                        .circuitBreaker(circuitBreakerConfig -> circuitBreakerConfig.setName("circuitBreakerRestaurant")
+                                                                                                                                    .setFallbackUri("forward:/circuitBreaker/fallback/restaurant")
+                                                                    )
+                                                                )
                                                         .uri("lb://restaurant-service")
 
                                 )
