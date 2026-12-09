@@ -27,11 +27,14 @@ public class GatewayConfig {
                                         "restaurant-service", //id
                                         route -> route.path("/restaurants/**") //predicate scope
                                                         // .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}").addRequestHeader("ExtraValue", "SAMOSA"))
+                                                        
                                                         .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}")
                                                                         .circuitBreaker(circuitBreakerConfig -> circuitBreakerConfig.setName("circuitBreakerRestaurant")
                                                                                                                                     .setFallbackUri("forward:/circuitBreaker/fallback/restaurant")
                                                                     )
                                                                 )
+                                                        // .filters( f -> f.rewritePath("/restaurants/?(?<remaining>.*)", "/${remaining}")
+                                                        //         )
                                                         .uri("lb://restaurant-service")
 
                                 )

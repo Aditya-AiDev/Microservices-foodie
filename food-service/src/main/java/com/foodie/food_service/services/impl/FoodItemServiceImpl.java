@@ -161,14 +161,14 @@ public class FoodItemServiceImpl implements FoodItemService {
 
         //3.// //////////// Feign client /////////////////
         // /// 
-        // List<RestaurantDto> restaurantDtoList=restaurantService.getAll();
+        List<RestaurantDto> restaurantDtoList=restaurantService.getAll();
         // ///
         // /// 
         
         //4.// //////////////////////////////////////////////////
         // ///    Web Client //////////////////////////////
         // /// 
-        List<RestaurantDto> restaurantDtoList = restaurantsServiceWebClient.getAll();
+        // List<RestaurantDto> restaurantDtoList = restaurantsServiceWebClient.getAll();
         // ////////
         // /// 
 

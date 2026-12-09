@@ -11,9 +11,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import com.foodie.food_service.config.AppConstants;
 import com.foodie.food_service.dto.RestaurantDto;
+import com.foodie.food_service.services.fallBack.FallBackRestaurantService;
 
 // @FeignClient (name = "restaurant-service", url = "http://localhost:9091")
-@FeignClient (name = AppConstants.RESTAURANT_SERVICE_NAME , url = AppConstants.RESTAURANT_SERVICE_URL)
+@FeignClient (name = AppConstants.RESTAURANT_SERVICE_NAME , fallback = FallBackRestaurantService.class)
 public interface RestaurantService {
 
     ////Restaurant-Service ---for getting single element
