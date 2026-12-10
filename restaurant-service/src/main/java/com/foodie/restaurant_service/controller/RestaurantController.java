@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.foodie.restaurant_service.dto.RestaurantDto;
 import com.foodie.restaurant_service.service.RestaurantService;
 
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+
 
 @RestController 
 @RequestMapping("/api/v1/restaurants")
@@ -41,10 +43,18 @@ public class RestaurantController {
                             .body(restaurantService.create(dto));
     }
 
+
+    @RateLimiter(name = "get-all-restaurant-rate-limiter", fallbackMethod = "getAllFallback")
     @GetMapping
     public ResponseEntity<List<RestaurantDto>> getAll() {
 
         return ResponseEntity.ok(restaurantService.getAll());
+    }
+
+
+    /// rate-limiter fallback method
+    public ResponseEntity<List<RestaurantDto>> getAllFallback(Throwable throwable){
+        return ResponseEntity.ok().body(null);
     }
 
     //Get restaurant by id
